@@ -20,6 +20,32 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Immer Test Setup
+
+This project now includes an Immer validation route to test a user-specific patch workflow.
+
+### What was added
+
+- `immer` package is installed.
+- A deeply nested JSON fixture with all JSON value types (string, number, boolean, null, object, array) is in `app/lib/immer/test-data.json`.
+- Patch utility functions are in `app/lib/immer/patch-engine.ts`.
+- A mock per-user patch persistence layer is in `app/lib/immer/mock-patch-store.ts`.
+- Interactive validation UI is at `/immer-demo` (`app/immer-demo/page.tsx`).
+
+### Important note about TypeScript types
+
+Immer ships its own TypeScript types. You do not need a separate `@types/immer` package.
+
+### How to verify the workflow
+
+1. Start the app with `npm run dev`.
+2. Open `http://localhost:3000/immer-demo`.
+3. Select a user and run scenario actions.
+4. Confirm only patch records are stored in the mock DB snapshot.
+5. Confirm rebuilt state (baseline + patches) matches current working state for that user.
+
+This mirrors the intended production approach: keep a baseline JSON in the repo and persist only per-user deltas.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

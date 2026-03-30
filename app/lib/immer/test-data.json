@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "name": "Immer Validation Fixture",
+    "active": true,
+    "rating": 4.75,
+    "nullableField": null,
+    "tags": ["alpha", "beta", "release-candidate"]
+  },
+  "users": [
+    {
+      "id": "u-100",
+      "profile": {
+        "firstName": "Ari",
+        "lastName": "Stone",
+        "age": 31,
+        "email": "ari.stone@example.com",
+        "preferences": {
+          "theme": "light",
+          "language": "en-US",
+          "timezone": "UTC",
+          "marketingOptIn": false,
+          "favoriteNumbers": [3, 7, 21]
+        }
+      },
+      "roles": ["viewer", "editor"],
+      "permissions": {
+        "projects": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "billing": {
+          "read": true,
+          "write": false,
+          "delete": false
+        }
+      },
+      "sessions": [
+        {
+          "sessionId": "s-1",
+          "ip": "10.0.0.1",
+          "successful": true,
+          "events": [
+            { "type": "login", "at": "2026-03-30T10:00:00Z" },
+            { "type": "view", "at": "2026-03-30T10:01:00Z" }
+          ]
+        },
+        {
+          "sessionId": "s-2",
+          "ip": "10.0.0.9",
+          "successful": false,
+          "events": [
+            { "type": "login-failed", "at": "2026-03-30T11:00:00Z" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u-200",
+      "profile": {
+        "firstName": "Nova",
+        "lastName": "Lee",
+        "age": 25,
+        "email": "nova.lee@example.com",
+        "preferences": {
+          "theme": "dark",
+          "language": "fr-FR",
+          "timezone": "Europe/Paris",
+          "marketingOptIn": true,
+          "favoriteNumbers": [1, 5, 9]
+        }
+      },
+      "roles": ["viewer"],
+      "permissions": {
+        "projects": {
+          "read": true,
+          "write": false,
+          "delete": false
+        },
+        "billing": {
+          "read": false,
+          "write": false,
+          "delete": false
+        }
+      },
+      "sessions": []
+    }
+  ],
+  "catalog": {
+    "products": [
+      {
+        "sku": "P-100",
+        "title": "Starter Plan",
+        "price": 9.99,
+        "active": true,
+        "attributes": {
+          "limits": {
+            "users": 3,
+            "projects": 10,
+            "storageGb": 25
+          },
+          "features": ["dashboard", "export", "alerts"]
+        }
+      },
+      {
+        "sku": "P-200",
+        "title": "Pro Plan",
+        "price": 29.99,
+        "active": true,
+        "attributes": {
+          "limits": {
+            "users": 20,
+            "projects": 200,
+            "storageGb": 500
+          },
+          "features": ["dashboard", "export", "alerts", "automation"]
+        }
+      }
+    ],
+    "discounts": [
+      { "code": "SPRING15", "percent": 15, "active": true },
+      { "code": "LEGACY5", "percent": 5, "active": false }
+    ]
+  },
+  "content": {
+    "pages": [
+      {
+        "id": "home",
+        "title": "Home",
+        "blocks": [
+          { "kind": "hero", "text": "Welcome", "style": { "align": "center" } },
+          { "kind": "cta", "text": "Start Trial", "style": { "variant": "primary" } }
+        ]
+      },
+      {
+        "id": "pricing",
+        "title": "Pricing",
+        "blocks": [
+          { "kind": "table", "rows": ["Starter", "Pro", "Enterprise"] },
+          { "kind": "faq", "items": ["Billing", "Refund", "Support"] }
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "featureFlags": {
+      "newNavbar": false,
+      "checkoutV2": true,
+      "beta": {
+        "smartRouting": false,
+        "autoTagging": false
+      }
+    },
+    "notifications": {
+      "email": {
+        "enabled": true,
+        "channels": ["security", "billing", "digest"]
+      },
+      "sms": {
+        "enabled": false,
+        "channels": []
+      },
+      "push": {
+        "enabled": true,
+        "channels": ["realtime", "reminders"]
+      }
+    }
+  },
+  "matrix": [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+  ],
+  "mixedArray": [
+    42,
+    "answer",
+    true,
+    null,
+    {
+      "nested": [
+        { "depth": 1, "children": [{ "depth": 2, "children": [{ "depth": 3 }] }] }
+      ]
+    },
+    [
+      { "inner": "a" },
+      { "inner": "b" }
+    ]
+  ],
+  "auditTrail": [
+    {
+      "id": "a-1",
+      "action": "seed",
+      "at": "2026-03-30T00:00:00Z",
+      "detail": {
+        "source": "repo",
+        "changes": []
+      }
+    }
+  ]
+}
